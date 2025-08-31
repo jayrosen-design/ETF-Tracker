@@ -1,0 +1,108 @@
+Technical Requirements Document: YieldMax ULTY ETF Tracker
+Version: 1.0
+
+Date: 2025-08-30
+
+1. Introduction
+This document outlines the technical requirements for the development of a web application dedicated to tracking the underlying holdings and intraday trades of the YieldMax ULTY ETF. The project is inspired by the difficulty in tracking the ETF's performance on the official YieldMax website and aims to provide a user-friendly, real-time dashboard similar to the functionality observed in a community-created Google Sheet and visuals shared on Reddit.
+
+1.1. Project Goal
+The primary goal is to create a dynamic, single-page web application that displays the performance of ULTY's underlying assets in an intuitive and visually appealing manner, allowing investors to get a clear, live view of the fund's activity.
+
+1.2. Key Inspirations & References
+Core Data Source: Google Sheet ULTY Tracker https://docs.google.com/spreadsheets/d/e/2PACX-1vSaUSfCeQqbtbu1T4B6e44gpFe21E-JApiYY4rfldUp5oa52diQw13b3agG1zbTa5OvumwVFiYYZ5AV/pubhtml?gid=0&single=true 
+
+Visual Interface Inspiration: The attached screenshots showing a grid of color-coded squares representing asset performance.
+
+Context & Analysis: The Boldux Substack  https://theboldux.substack.com/ for daily performance recaps, which can inform the type of data users find valuable.
+
+2. User Stories
+As a retail investor, I want to see a real-time, at-a-glance view of all the underlying stocks in the ULTY ETF so that I can quickly gauge the overall performance of the fund.
+
+As a retail investor, I want the assets to be displayed as colored squares (red for down, green for up) so I can instantly identify which holdings are performing well or poorly.
+
+As a retail investor, I want the squares to be ordered by their weight in the portfolio so I can understand which assets have the most impact on the ETF's price.
+
+As a retail investor, I want to see the daily percentage change for each underlying asset directly on its square.
+
+As a retail investor, I want to be able to view a more detailed table of holdings, similar to the "Core Holdings Changes" and "Total Holdings" sections in the Google Sheet, to see data like market value, shares, and recent changes.
+
+As a retail investor, I want to see a log of the intraday trades, similar to the "Intraday Transactions" table in the Google Sheet, so I can understand how the fund managers are actively trading.
+
+3. Functional Requirements
+3.1. Main Dashboard - "Heatmap View"
+Layout: A responsive grid of cards (squares).
+
+Content per Card:
+
+Ticker Symbol (e.g., "AFRM").
+
+Day's percentage change (e.g., "+12.01%").
+
+Sorting: Cards must be sorted in descending order based on their current market value (weight) within the ETF portfolio.
+
+Color Coding: The background color of each card must change based on the day's performance. The color scale should be clear and intuitive, similar to the provided screenshots (e.g., bright green for >= +3%, light green for +1 to +2%, grey for 0%, and shades of red for negative performance).
+
+Data Updates: The percentage change and color should update in near real-time (e.g., every 15-30 seconds) during market hours.
+
+3.2. Detailed Data Tables
+The application should feature tabs or expandable sections to display detailed tabular data scraped from the source Google Sheet.
+
+Core Holdings Table:
+
+Columns: Underlying (Ticker), Daily % Chg, IV (Implied Volatility), Daily R/V, Daily Shrs % Chg, Chg $, Market Value, Weight, Current Shares, New/Closed.
+
+This table should provide a comprehensive overview of the main assets.
+
+Total Holdings Table:
+
+Columns: Ticker, Position Change %, Change $, Current Shares, Prior Shares, Closed? Now?.
+
+This should include all positions, including options contracts.
+
+Intraday Transactions Table:
+
+Columns: Ticker, Stock Transactions, Premium Gained, Option.
+
+This table should list all trades that have occurred during the current trading day.
+
+Daily Facts & Figures Table:
+
+This section will display summary information like AUM, ETF Flows, NAV, etc.
+
+4. Data Sourcing and Integration
+Primary Data Source: The initial version of the application will parse data directly from the publicly available HTML version of the Google Sheet.
+
+Data Scraping: A backend service will be required to periodically fetch the HTML from the Google Sheet URL, parse the relevant tables, and expose the data via a JSON API for the frontend to consume.
+
+Real-Time Price Data (Enhancement): To provide live price updates for the heatmap, the application should integrate with a free or low-cost stock market data API (e.g., Finnhub, Alpha Vantage, IEX Cloud) to get real-time price quotes for the tickers identified in the holdings.
+
+Data Refresh Rate: The backend service should scrape the Google Sheet every 1-5 minutes. The frontend should poll the backend API every 15-30 seconds for new data.
+
+5. Non-Functional Requirements
+Performance: The website must load quickly, and the real-time data updates should feel smooth without causing browser lag. The initial page load should be under 2 seconds.
+
+Usability: The interface should be clean, modern, and intuitive. It should be fully responsive and work seamlessly on desktop, tablet, and mobile devices.
+
+Reliability: The application should have high uptime, especially during market trading hours. The data scraping mechanism needs to be robust to handle potential minor changes in the Google Sheet's structure.
+
+Scalability: While initial traffic may be low, the architecture should be able to handle a potential increase in concurrent users if the tool becomes popular.
+
+6. Technology Stack (Recommendation)
+Frontend:
+
+Framework: React (or Vue.js) for building a dynamic and component-based user interface.
+
+Styling: Tailwind CSS for rapid, utility-first styling to create a modern look and feel.
+
+Data Fetching: A library like axios or the native fetch API for communicating with the backend.
+
+Backend:
+
+Language: Node.js with Express.js (or Python with Flask/FastAPI) due to strong support for web scraping and building APIs.
+
+Web Scraping: A library like cheerio (for Node.js) or BeautifulSoup (for Python) to parse the HTML from the Google Sheet.
+
+Deployment:
+
+Platform: Vercel, Netlify (for frontend), or a cloud provider like AWS/Google Cloud for a more scalable backend solution.

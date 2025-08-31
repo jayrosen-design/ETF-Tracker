@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ETF Portfolio Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://s3.tradingview.com/tv.js"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900 min-h-screen">
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+      <header class="text-center mb-8 bg-white rounded-lg shadow-lg p-6">
+        <h1 id="mainTitle" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-2">ETF Portfolio Tracker</h1>
+        <p class="text-gray-600 mt-2 text-lg font-medium">Real-Time Performance Analytics Dashboard</p>
+        
+        <!-- ETF Selector Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mt-6 mb-4">
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="AIQ">AIQ</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="ARKG">ARKG</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="ARKX">ARKX</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="BBH">BBH</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="BOTZ">BOTZ</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="CHPY">CHPY</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="CIBR">CIBR</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="DRGN">DRGN</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="ESPO">ESPO</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="INDA">INDA</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="ITA">ITA</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="KWEB">KWEB</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="LFGY">LFGY</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="NLR">NLR</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="PAVE">PAVE</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="QQQ">QQQ</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="SCHD">SCHD</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="SHLD">SHLD</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="SMH">SMH</button>
+          <button class="etf-btn px-4 py-2 rounded-md border-2 border-blue-600 text-white bg-blue-600 hover:bg-blue-700 hover:border-blue-700 transition-all duration-200 text-sm font-medium shadow-md active" data-etf="ULTY">ULTY</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="URA">URA</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="XLE">XLE</button>
+          <button class="etf-btn px-4 py-2 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all duration-200 text-sm font-medium shadow-sm" data-etf="XLI">XLI</button>
+        </div>
+        
+        <!-- Refresh Logos Button (only show for international ETFs) -->
+        <div class="flex justify-center mt-4 mb-3">
+          <button id="refreshLogosBtn" class="hidden px-4 py-2 rounded-md bg-gray-100 border border-gray-300 text-gray-700 hover:bg-gray-200 hover:border-gray-400 transition-all duration-200 text-sm font-medium shadow-sm" onclick="refreshLogos()">
+            🔄 Refresh Logos
+          </button>
+        </div>
+        
+        <div class="flex justify-center space-x-6 text-sm mt-4">
+          <p id="lastUpdated" class="text-gray-600">Last updated: --</p>
+          <p id="scrapedAt" class="text-gray-500">Data fetched: --</p>
+        </div>
+      </header>
+
+      <div id="legend" class="flex justify-center items-center space-x-3 sm:space-x-6 mb-8 bg-white rounded-lg shadow-sm p-4">
+        <span class="text-gray-700 font-medium text-sm mr-2">Performance Scale:</span>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-red-700 border border-red-800"></div><span class="text-gray-700 text-xs sm:text-sm">&le; -3%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-red-600 border border-red-700"></div><span class="text-gray-700 text-xs sm:text-sm">-2%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-red-500 border border-red-600"></div><span class="text-gray-700 text-xs sm:text-sm">-1%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-gray-400 border border-gray-500"></div><span class="text-gray-700 text-xs sm:text-sm">0%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-green-600 border border-green-700"></div><span class="text-gray-700 text-xs sm:text-sm">+1%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-green-700 border border-green-800"></div><span class="text-gray-700 text-xs sm:text-sm">+2%</span></div>
+        <div class="flex items-center space-x-1"><div class="w-4 h-4 rounded-sm bg-green-800 border border-green-900"></div><span class="text-gray-700 text-xs sm:text-sm">&ge; +3%</span></div>
+      </div>
+
+      <main id="grid" class="min-h-[400px]">
+        <!-- Treemap Container -->
+        <div id="treemapContainer" class="w-full h-auto bg-white rounded-lg shadow-lg relative overflow-hidden border border-gray-200"></div>
+      </main>
+
+      <!-- Loading Spinner -->
+      <div id="loadingSpinner" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-40">
+        <div class="bg-white rounded-lg p-6 flex flex-col items-center shadow-xl">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+          <p class="text-gray-700 font-medium">Loading <span id="loadingEtf">ULTY</span> holdings...</p>
+        </div>
+      </div>
+
+      <footer class="text-center mt-12 text-gray-500 text-sm bg-white rounded-lg p-6 shadow-sm">
+        <p class="mb-1">Data is sourced from publicly available information and is for informational purposes only.</p>
+        <p>This is not financial advice. All holdings and values are subject to change.</p>
+      </footer>
+    </div>
+
+    <!-- Modal for TradingView Chart -->
+    <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/70 z-50">
+      <div class="bg-white rounded-lg w-11/12 md:w-4/5 lg:w-3/4 xl:w-2/3 max-h-[90vh] overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200 bg-gray-50">
+          <h2 id="modalTitle" class="text-lg font-semibold text-gray-800">Chart</h2>
+          <button id="modalClose" class="text-gray-500 hover:text-gray-700 text-xl leading-none px-2">✕</button>
+        </div>
+        <div id="tvContainer" class="w-full h-[70vh]"></div>
+      </div>
+    </div>
+
+    <script>
+      const getPerformanceColor = (change) => {
+        // Return professional color scheme with white background
+        if (change >= 3) return { 
+          bg: 'bg-green-50', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-green-800',
+          accent: 'text-green-800'
+        };
+        if (change >= 2) return { 
+          bg: 'bg-green-50', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-green-700',
+          accent: 'text-green-700'
+        };
+        if (change > 0) return { 
+          bg: 'bg-green-25', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-green-600',
+          accent: 'text-green-700'
+        };
+        if (change === 0) return { 
+          bg: 'bg-gray-50', 
+          text: 'text-gray-700', 
+          border: 'border-l-4 border-gray-400',
+          accent: 'text-gray-600'
+        };
+        if (change > -1) return { 
+          bg: 'bg-red-25', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-red-500',
+          accent: 'text-red-600'
+        };
+        if (change > -2) return { 
+          bg: 'bg-red-50', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-red-600',
+          accent: 'text-red-600'
+        };
+        if (change > -3) return { 
+          bg: 'bg-red-50', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-red-700',
+          accent: 'text-red-700'
+        };
+        if (change <= -3) return { 
+          bg: 'bg-red-100', 
+          text: 'text-gray-800', 
+          border: 'border-l-4 border-red-800',
+          accent: 'text-red-800'
+        };
+        return { 
+          bg: 'bg-gray-50', 
+          text: 'text-gray-700', 
+          border: 'border-l-4 border-gray-400',
+          accent: 'text-gray-600'
+        };
+      };
+
+      let holdings = [];
+      let currentEtf = 'ULTY';
+      let holdingsCache = {}; // Client-side cache for instant display
+      let logoCache = {}; // Logo cache
+      const grid = document.getElementById('grid');
+      const lastUpdated = document.getElementById('lastUpdated');
+      const scrapedAt = document.getElementById('scrapedAt');
+      const mainTitle = document.getElementById('mainTitle');
+      const loadingSpinner = document.getElementById('loadingSpinner');
+      const loadingEtf = document.getElementById('loadingEtf');
+
+      // Logo functions
+      async function fetchLogo(ticker, companyName = null, etfSymbol = null) {
+        // Use company name as cache key for international ETFs, ticker for US ETFs
+        const cacheKey = (etfSymbol && ['KWEB', 'DRGN', 'SHLD'].includes(etfSymbol) && companyName) ? 
+                         companyName : ticker;
+        
+        if (logoCache[cacheKey]) {
+          return logoCache[cacheKey];
+        }
+        
+        try {
+          const url = companyName 
+            ? `/api/logo/${ticker}?name=${encodeURIComponent(companyName)}` 
+            : `/api/logo/${ticker}`;
+          const response = await fetch(url);
+          const data = await response.json();
+          
+          if (data.success && data.logoUrl) {
+            logoCache[cacheKey] = data.logoUrl;
+            return data.logoUrl;
+          }
+        } catch (error) {
+          console.error(`Failed to fetch logo for ${ticker}:`, error);
+        }
+        
+        return null;
+      }
+
+      // Force refresh all logos for current ETF
+      async function refreshLogos() {
+        if (!holdings.length) return;
+        
+        console.log(`Refreshing logos for ${currentEtf}...`);
+        
+        // Clear existing cache for current holdings
+        holdings.forEach(holding => {
+          const cacheKey = (['KWEB', 'DRGN', 'SHLD'].includes(currentEtf) && holding.name) ? 
+                          holding.name : holding.ticker;
+          delete logoCache[cacheKey];
+        });
+        
+        // Re-fetch logos
+        await preloadLogos(holdings, currentEtf);
+        
+        // Re-render to show new logos
+        render();
+        
+        console.log(`Logo refresh complete for ${currentEtf}`);
+      }
+
+      async function preloadLogos(holdings, etfSymbol) {
+        // Create a map of tickers with their company names
+        const tickerNames = {};
+        holdings.forEach(h => {
+          if (h.name && h.name !== h.ticker) {
+            tickerNames[h.ticker] = h.name;
+          }
+        });
+        
+        const tickers = holdings.map(h => h.ticker).join(',');
+        if (!tickers) return;
+        
+        try {
+          // For international ETFs, prioritize company name lookup
+          if (['KWEB', 'DRGN', 'SHLD'].includes(etfSymbol)) {
+            // For international ETFs, fetch logos using company names
+            for (const holding of holdings) {
+              if (holding.name && holding.name !== holding.ticker) {
+                const companyName = holding.name;
+                if (!logoCache[companyName]) {
+                  await fetchLogo(holding.ticker, holding.name, etfSymbol);
+                }
+              }
+            }
+          } else {
+            // For US ETFs, try bulk fetch first
+            const response = await fetch(`/api/logos/bulk?tickers=${tickers}`);
+            const data = await response.json();
+            
+            if (data.success && data.results) {
+              Object.entries(data.results).forEach(([ticker, result]) => {
+                if (result.success && result.logoUrl) {
+                  logoCache[ticker] = result.logoUrl;
+                }
+              });
+            }
+            
+            // For any that failed, try individual fetch
+            for (const holding of holdings) {
+              if (!logoCache[holding.ticker]) {
+                await fetchLogo(holding.ticker, holding.name, etfSymbol);
+              }
+            }
+          }
+        } catch (error) {
+          console.error('Failed to preload logos:', error);
+        }
+      }
+
+      // ETF selector logic
+      const etfButtons = document.querySelectorAll('.etf-btn');
+      etfButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const etf = btn.dataset.etf;
+          if (etf !== currentEtf) {
+            switchEtf(etf);
+          }
+        });
+      });
+
+      function showLoading(etf) {
+        loadingEtf.textContent = etf;
+        loadingSpinner.classList.remove('hidden');
+      }
+
+      function hideLoading() {
+        loadingSpinner.classList.add('hidden');
+      }
+
+      function switchEtf(etf) {
+        currentEtf = etf;
+        // Update UI
+        etfButtons.forEach(btn => {
+          if (btn.dataset.etf === etf) {
+            btn.classList.add('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+            btn.classList.remove('text-gray-700', 'border-gray-300', 'bg-white');
+          } else {
+            btn.classList.remove('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+            btn.classList.add('text-gray-700', 'border-gray-300', 'bg-white');
+          }
+        });
+        mainTitle.textContent = `${etf} ETF Holdings`;
+        
+        // Show/hide refresh logos button for international ETFs
+        const refreshBtn = document.getElementById('refreshLogosBtn');
+        if (['KWEB', 'DRGN', 'SHLD'].includes(etf)) {
+          refreshBtn.classList.remove('hidden');
+        } else {
+          refreshBtn.classList.add('hidden');
+        }
+        
+        // Clear current holdings to prevent contamination
+        holdings = [];
+        render();
+        
+        // Check cache first
+        if (holdingsCache[etf] && holdingsCache[etf].length > 0) {
+          // Use cached data immediately, but ensure it's for the correct ETF
+          holdings = [...holdingsCache[etf]]; // Deep copy to prevent reference issues
+          render();
+          // Fetch fresh data in background
+          fetchHoldings(false); // false = don't show loading
+        } else {
+          // No cache, show loading and fetch
+          fetchHoldings(true); // true = show loading
+        }
+      }
+
+      function render() {
+        // Sort by percentage weight (highest first)
+        const sorted = [...holdings].sort((a, b) => {
+          const aPercent = (a.percentage || a.weight || 0);
+          const bPercent = (b.percentage || b.weight || 0);
+          return bPercent - aPercent;
+        });
+        
+        const container = document.getElementById('treemapContainer');
+        container.innerHTML = '';
+        
+        if (sorted.length === 0) return;
+        
+        // Set container to flexbox grid layout with auto height
+        container.style.display = 'flex';
+        container.style.flexWrap = 'wrap';
+        container.style.gap = '12px';
+        container.style.padding = '20px';
+        container.style.height = 'auto'; // Remove fixed height
+        container.style.minHeight = 'auto';
+        container.style.alignItems = 'flex-start';
+        container.style.justifyContent = 'flex-start';
+        
+        console.log(`Grid layout: ${sorted.length} holdings with proportional square tiles`);
+        
+        // Calculate base tile size
+        const containerWidth = container.clientWidth - 40; // Account for padding
+        const baseSize = 140; // Base size for each tile
+        const minSize = 90;   // Minimum tile size
+        const maxSize = 280;  // Maximum tile size
+        
+        // Find the largest portfolio percentage to scale against
+        const maxPercent = Math.max(...sorted.map(h => h.percentage || h.weight || 0));
+        
+        sorted.forEach((item, index) => {
+          const value = item.percentage || item.weight || 0;
+          
+          // Calculate proportional size based on portfolio percentage
+          const sizeRatio = Math.sqrt(value / maxPercent); // Square root for more reasonable scaling
+          const tileSize = Math.max(minSize, Math.min(maxSize, baseSize * sizeRatio + 50));
+          
+          // Create the tile element
+          const div = document.createElement('div');
+          div.style.width = `${tileSize}px`;
+          div.style.height = `${tileSize}px`;
+          div.style.minWidth = `${minSize}px`;
+          div.style.minHeight = `${minSize}px`;
+          div.style.flexShrink = '0';
+          div.style.border = '1px solid #D1D5DB';
+          div.style.boxSizing = 'border-box';
+          div.style.borderRadius = '6px';
+          
+          const colorInfo = getPerformanceColor(item.dailyChange || 0);
+          div.className = `flex flex-col justify-center items-center transition-all duration-300 ease-in-out transform hover:scale-105 hover:z-10 hover:shadow-lg cursor-pointer ${colorInfo.bg} ${colorInfo.text} ${colorInfo.border}`;
+          
+          // Display company name for international ETFs, ticker for US ETFs
+          const displayText = (currentEtf === 'KWEB' || currentEtf === 'DRGN' || currentEtf === 'SHLD') && item.name ? 
+                              item.name : item.ticker;
+          const area = tileSize * tileSize;
+          const isCompanyName = (currentEtf === 'KWEB' || currentEtf === 'DRGN' || currentEtf === 'SHLD') && item.name;
+          
+          // Determine logo size and layout based on tile size
+          const logoSize = tileSize > 200 ? 'w-8 h-8' : tileSize > 150 ? 'w-6 h-6' : 'w-5 h-5';
+          
+          // Use appropriate key for logo lookup - company name for international ETFs, ticker for US ETFs
+          const logoKey = isCompanyName ? item.name : item.ticker;
+          const logoUrl = logoCache[logoKey];
+          const logoImg = logoUrl ? `<img src="${logoUrl}" alt="${displayText}" class="${logoSize} rounded-sm object-contain flex-shrink-0" onerror="this.style.display='none'">` : '';
+          
+          // Text styling: allow line breaks for company names, truncate for tickers
+          const textStyle = isCompanyName ? 'break-words hyphens-auto' : 'truncate';
+          
+          // Responsive layout based on tile size
+          if (tileSize > 220) {
+            // Large tiles: Full layout with all elements
+            div.innerHTML = `
+              <div class="flex flex-col items-center justify-center h-full px-3 py-2 gap-2 overflow-hidden">
+                ${logoImg}
+                <div class="text-lg font-bold text-center leading-tight ${textStyle} w-full">${displayText}</div>
+                <div class="text-base font-semibold ${colorInfo.accent} leading-tight">${(item.dailyChange>=0?'+':'')}${(item.dailyChange||0).toFixed(2)}%</div>
+                <div class="text-sm opacity-75 leading-tight">${value.toFixed(1)}%</div>
+              </div>
+            `;
+          } else if (tileSize > 160) {
+            // Medium tiles: Compact layout
+            div.innerHTML = `
+              <div class="flex flex-col items-center justify-center h-full px-2 py-1.5 gap-1 overflow-hidden">
+                ${logoImg}
+                <div class="text-base font-bold text-center leading-tight ${textStyle} w-full">${displayText}</div>
+                <div class="text-sm font-semibold ${colorInfo.accent} leading-tight">${(item.dailyChange>=0?'+':'')}${(item.dailyChange||0).toFixed(2)}%</div>
+                <div class="text-xs opacity-75 leading-tight">${value.toFixed(1)}%</div>
+              </div>
+            `;
+          } else {
+            // Small tiles: Minimal layout
+            div.innerHTML = `
+              <div class="flex flex-col items-center justify-center h-full px-1.5 py-1 gap-0.5 overflow-hidden">
+                ${logoImg}
+                <div class="text-sm font-bold text-center leading-tight ${textStyle} w-full">${displayText}</div>
+                <div class="text-xs font-semibold ${colorInfo.accent} leading-tight">${(item.dailyChange>=0?'+':'')}${(item.dailyChange||0).toFixed(2)}%</div>
+                <div class="text-xs opacity-75 leading-tight">${value.toFixed(1)}%</div>
+              </div>
+            `;
+          }
+          
+          div.addEventListener('click', () => openModal(item.ticker));
+          container.appendChild(div);
+        });
+        
+        lastUpdated.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+      }
+
+      async function fetchHoldings(showSpinner = true) {
+        if (showSpinner) {
+          showLoading(currentEtf);
+        }
+        
+        try {
+          const res = await fetch(`/api/holdings/${currentEtf}`);
+          const data = await res.json();
+          if (Array.isArray(data.holdings) && data.holdings.length) {
+            // Ensure we only use holdings for the current ETF
+            holdings = [...data.holdings]; // Deep copy to prevent reference issues
+            // Cache the data with ETF-specific key
+            holdingsCache[currentEtf] = [...data.holdings];
+            
+            // Preload logos for these holdings
+            await preloadLogos(holdings, currentEtf);
+            
+            render();
+            console.log(`Loaded ${holdings.length} holdings for ${currentEtf}`);
+          }
+          if (data.fetchedAt) {
+            const d = new Date(data.fetchedAt);
+            scrapedAt.textContent = `Sheet fetched: ${d.toLocaleTimeString()}`;
+          }
+        } catch (e) {
+          console.error(`Error fetching holdings for ${currentEtf}:`, e);
+        } finally {
+          if (showSpinner) {
+            hideLoading();
+          }
+        }
+      }
+
+      async function fetchQuotesAndUpdate() {
+        if (!holdings.length) return;
+        const tickers = holdings.map(h => h.ticker);
+        try {
+          const res = await fetch('/api/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tickers }) });
+          const data = await res.json();
+          if (data && data.quotes) {
+            holdings = holdings.map(h => {
+              const q = data.quotes[h.ticker];
+              const delta = q ? q.changePercent : 0;
+              // Adjust displayed dailyChange by delta to simulate live move
+              const next = (Number(h.dailyChange)||0) + delta;
+              return { ...h, dailyChange: Number(next.toFixed(2)) };
+            });
+          }
+        } catch {}
+      }
+
+      async function tick() {
+        await fetchQuotesAndUpdate();
+        render();
+      }
+
+      // Modal and TradingView widget logic
+      const modalEl = document.getElementById('modal');
+      const modalClose = document.getElementById('modalClose');
+      const modalTitle = document.getElementById('modalTitle');
+      const tvContainer = document.getElementById('tvContainer');
+      let currentSymbol = null;
+
+      function showModal() {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      }
+      function hideModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        currentSymbol = null;
+        tvContainer.innerHTML = '';
+      }
+      modalClose.addEventListener('click', hideModal);
+      modalEl.addEventListener('click', (e) => { if (e.target === modalEl) hideModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
+
+      function renderTradingView(symbol) {
+        // Clear previous
+        tvContainer.innerHTML = '';
+        // TradingView global available via tv.js
+        if (window.TradingView && window.TradingView.widget) {
+          new TradingView.widget({
+            autosize: true,
+            symbol: symbol, // let TV resolve exchange by default; user can switch inside widget
+            interval: '60',
+            timezone: 'America/New_York',
+            theme: 'dark',
+            style: '1',
+            locale: 'en',
+            container_id: 'tvContainer',
+            hide_top_toolbar: false,
+            allow_symbol_change: true,
+          });
+        } else {
+          // Fallback: simple link if tv.js hasn't loaded yet
+          const a = document.createElement('a');
+          a.href = `https://www.tradingview.com/symbols/${encodeURIComponent(symbol)}/`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'block p-6 text-center text-blue-400 underline';
+          a.textContent = `Open ${symbol} on TradingView`;
+          tvContainer.appendChild(a);
+        }
+      }
+
+      function openModal(ticker) {
+        currentSymbol = ticker;
+        modalTitle.textContent = `${ticker} — Chart`;
+        showModal();
+        renderTradingView(ticker);
+      }
+
+      // Initialize with ULTY
+      (async function init() {
+        // Set up refresh button visibility
+        const refreshBtn = document.getElementById('refreshLogosBtn');
+        if (['KWEB', 'DRGN', 'SHLD'].includes(currentEtf)) {
+          refreshBtn.classList.remove('hidden');
+        }
+        
+        showLoading(currentEtf);
+        await fetchHoldings(false); // Don't double-show loading
+        hideLoading();
+        render();
+        setInterval(async () => {
+          await fetchHoldings(false); // Background refresh without loading
+        }, 60_000);
+        setInterval(tick, 15_000); // live-ish updates
+      })();
+    </script>
+  </body>
+</html>
